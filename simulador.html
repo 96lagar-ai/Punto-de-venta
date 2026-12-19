@@ -9,12 +9,24 @@
 </head>
 <body>
 
-  <!-- Navegación -->
+  <!-- Navegación del simulador -->
   <nav class="navbar">
     <div class="container nav-content">
       <a href="index.html" class="logo">
         <i class="fa-solid fa-barcode"></i> <span>Tu Marca POS</span>
       </a>
+
+      <div class="nav-illustration" aria-hidden="true">
+        <svg viewBox="0 0 120 32" width="110" height="28" fill="none">
+          <rect x="2" y="6" width="54" height="20" rx="6" fill="currentColor" opacity="0.12"/>
+          <circle cx="14" cy="16" r="4" fill="#22c55e" class="svg-pulse"/>
+          <rect x="24" y="12" width="24" height="3" rx="1.5" fill="currentColor" opacity="0.7"/>
+          <rect x="24" y="18" width="16" height="3" rx="1.5" fill="currentColor" opacity="0.4"/>
+          <path d="M68 16H114" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" opacity="0.45"/>
+          <rect x="92" y="5" width="24" height="22" rx="4" stroke="currentColor" stroke-width="1.8" opacity="0.75"/>
+        </svg>
+      </div>
+
       <div class="nav-links">
         <a href="index.html">Inicio</a>
         <a href="#cobro">Cobro y ticket</a>
@@ -25,12 +37,15 @@
     </div>
   </nav>
 
-  <!-- Encabezado del simulador -->
+  <!-- Encabezado con aviso explícito del entorno de prueba -->
   <header class="sim-header">
     <div class="container sim-header-content">
       <div>
         <h1>Simulador interactivo de punto de venta</h1>
-        <p>Recorre el día a día de un mostrador: cobra rápido, surte mercancía, vigila existencias y decide qué pedir. Cada recarga reinicia todo en 10 unidades para nuevas pruebas.</p>
+        <p>Este entorno es una <strong>demostración interactiva</strong> para que recorras el día a día de un mostrador: cobra rápido, registra entradas de mercancía, vigila existencias y revisa qué se vende más para planear tus pedidos.</p>
+        <p class="sim-note">
+          <strong>Nota de prueba:</strong> Para facilitar tus pruebas, el simulador inicia únicamente con <strong>4 productos de ejemplo y 10 unidades de stock en cada uno</strong> (Coca-Cola 600ml, Sabritas Original, Agua Natural 1L y Pan Blanco Grande). Todos los movimientos se guardan solo en memoria: al recargar la página o pulsar <em>Reiniciar demo</em>, todo regresa a 10 piezas.
+        </p>
       </div>
       <button type="button" class="btn btn-outline" onclick="reiniciarSimulador()">
         <i class="fa-solid fa-rotate-left"></i> Reiniciar demo
@@ -40,6 +55,14 @@
 
   <main class="section bg-light">
     <div class="container sim-stack">
+
+      <!-- Flujo visual rápido para orientar al cliente -->
+      <div class="flow-strip" aria-label="Pasos del simulador">
+        <div class="flow-step"><span>1</span> Escanea y cobra</div>
+        <div class="flow-step"><span>2</span> Revisa el descuento en stock</div>
+        <div class="flow-step"><span>3</span> Surte por proveedor</div>
+        <div class="flow-step"><span>4</span> Detecta qué reponer</div>
+      </div>
 
       <!-- Cobro y ticket -->
       <section id="cobro" class="sim-panel">
@@ -116,7 +139,7 @@
         </div>
       </section>
 
-      <!-- Ingreso de productos por proveedor -->
+      <!-- Ingreso por proveedor -->
       <section id="proveedor" class="sim-panel">
         <div class="panel-head">
           <h2><i class="fa-solid fa-truck-ramp-box"></i> Ingreso por proveedor</h2>
@@ -143,7 +166,7 @@
         </form>
       </section>
 
-      <!-- Inventario y Estadísticas -->
+      <!-- Tablas de inventario y estadísticas -->
       <div class="sim-tables-grid">
         <section id="inventario" class="sim-panel">
           <div class="panel-head">
@@ -203,4 +226,3 @@
   <script src="js/app.js"></script>
 </body>
 </html>
-
