@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu Marca POS | Sistemas Punto de Venta</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Navegación fija -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-barcode"></i> <span>Tu Marca POS</span>
+      </a>
+      <div class="nav-links">
+        <a href="#beneficios">Beneficios</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#cotizacion">Cotización</a>
+        <a href="simulador.html">Simulador</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-content">
+      <h1>Cobra en segundos y ten el control total de tu inventario</h1>
+      <p>Instalamos tu sistema de punto de venta completo: escáner, impresora térmica de tickets, cajón de dinero y capacitación. Listo para usar.</p>
+      <div class="hero-actions">
+        <a href="#cotizacion" class="btn btn-whatsapp">
+          <i class="fa-solid fa-calculator"></i> Solicitar cotización
+        </a>
+        <a href="simulador.html" class="btn btn-outline">
+          <i class="fa-solid fa-play"></i> Abrir simulador
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Beneficios -->
+  <section id="beneficios" class="section bg-white">
+    <div class="container">
+      <h2 class="section-title">¿Por qué modernizar tu mostrador?</h2>
+      <p class="section-subtitle">Menos filas, cero cuentas a mano y decisiones claras para pedir mercancía.</p>
+      <div class="grid-3">
+        <div class="feature-card">
+          <i class="fa-solid fa-bolt icon-box"></i>
+          <h3>Cobro rápido</h3>
+          <p>Escanea el código de barras, cobra y entrega el ticket impreso al instante, reduciendo errores en caja.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fa-solid fa-boxes-stacked icon-box"></i>
+          <h3>Inventario exacto</h3>
+          <p>Controla entradas por proveedor, detecta lo más vendido y evita quedarte sin stock o comprar de más.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fa-solid fa-headset icon-box"></i>
+          <h3>Instalación y soporte</h3>
+          <p>Dejamos el equipo configurado en tu local, capacitamos a tu equipo y resolvemos dudas por WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paquetes -->
+  <section id="paquetes" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">Paquetes para tu negocio</h2>
+      <p class="section-subtitle">Elige la opción que mejor se adapte a tu espacio, equipo actual y volumen de ventas.</p>
+
+      <div class="grid-3">
+        <!-- Básico -->
+        <div class="pkg-card">
+          <h3>Básico</h3>
+          <p class="pkg-desc">Ideal si ya cuentas con computadora o laptop Windows en mostrador.</p>
+          <div class="pkg-price">$[Precio] <span>MXN</span></div>
+          <ul class="pkg-list">
+            <li><i class="fa-solid fa-check"></i> Impresora térmica de tickets 58 mm (sin tinta)</li>
+            <li><i class="fa-solid fa-check"></i> Lector de código de barras 1D con base manos libres</li>
+            <li><i class="fa-solid fa-check"></i> Instalación y configuración de software POS</li>
+            <li><i class="fa-solid fa-check"></i> Alta inicial de productos de muestra y categorías</li>
+            <li><i class="fa-solid fa-check"></i> 5 rollos de papel térmico de regalo</li>
+            <li><i class="fa-solid fa-check"></i> Capacitación de cobro y corte de caja</li>
+          </ul>
+          <a href="#cotizacion" data-paquete="Básico" class="btn btn-primary btn-block btn-cotizar">Cotizar Básico</a>
+        </div>
+
+        <!-- Compacto -->
+        <div class="pkg-card featured">
+          <div class="badge">Más popular</div>
+          <h3>Compacto Android</h3>
+          <p class="pkg-desc">Pensado para abarrotes, papelerías y locales con poco espacio.</p>
+          <div class="pkg-price">$[Precio] <span>MXN</span></div>
+          <ul class="pkg-list">
+            <li><i class="fa-solid fa-check"></i> Tableta Android 10.1" lista para mostrador</li>
+            <li><i class="fa-solid fa-check"></i> Impresora térmica Bluetooth/USB con carga rápida</li>
+            <li><i class="fa-solid fa-check"></i> Cajón de dinero metálico con apertura automática</li>
+            <li><i class="fa-solid fa-check"></i> Control de inventario, proveedores y reportes básicos</li>
+            <li><i class="fa-solid fa-check"></i> 5 rollos térmicos de regalo + cableado ordenado</li>
+            <li><i class="fa-solid fa-check"></i> Instalación presencial y soporte inicial</li>
+          </ul>
+          <a href="#cotizacion" data-paquete="Compacto Android" class="btn btn-primary btn-block btn-cotizar">Cotizar Compacto</a>
+        </div>
+
+        <!-- Profesional -->
+        <div class="pkg-card">
+          <h3>Profesional Todo en Uno</h3>
+          <p class="pkg-desc">Máxima rapidez y presencia para ferreterías, farmacias o alto flujo.</p>
+          <div class="pkg-price">$[Precio] <span>MXN</span></div>
+          <ul class="pkg-list">
+            <li><i class="fa-solid fa-check"></i> Terminal táctil o PC completa con pantalla amplia</li>
+            <li><i class="fa-solid fa-check"></i> Impresora térmica de 80 mm con cortador automático</li>
+            <li><i class="fa-solid fa-check"></i> Escáner de alto rendimiento y cajón de uso rudo</li>
+            <li><i class="fa-solid fa-check"></i> Estadísticas de rotación, alertas de stock y multi-usuario</li>
+            <li><i class="fa-solid fa-check"></i> Respaldo de catálogo y plantilla Excel lista para importar</li>
+            <li><i class="fa-solid fa-check"></i> Póliza de acompañamiento y soporte prioritario</li>
+          </ul>
+          <a href="#cotizacion" data-paquete="Profesional Todo en Uno" class="btn btn-primary btn-block btn-cotizar">Cotizar Profesional</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cotización -->
+  <section id="cotizacion" class="section bg-white">
+    <div class="container quote-wrap">
+      <h2 class="section-title">Cotización y dudas rápidas</h2>
+      <p class="section-subtitle">Arma tu consulta en segundos y envíala por WhatsApp para recibir una propuesta clara.</p>
+
+      <form id="form-cotizacion" class="quote-card">
+        <div class="quote-grid">
+          <div class="field">
+            <label for="cot-negocio">Nombre de tu negocio</label>
+            <input id="cot-negocio" type="text" placeholder="Ej. Abarrotes El Sol" required>
+          </div>
+          <div class="field">
+            <label for="cot-giro">Giro del comercio</label>
+            <input id="cot-giro" type="text" placeholder="Ej. Papelería, ferretería, tienda">
+          </div>
+          <div class="field">
+            <label for="cot-paquete">Paquete de interés</label>
+            <select id="cot-paquete">
+              <option value="Básico">Básico (con tu PC)</option>
+              <option value="Compacto Android" selected>Compacto Android</option>
+              <option value="Profesional Todo en Uno">Profesional Todo en Uno</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cot-cajas">Número de cajas / puntos de cobro</label>
+            <input id="cot-cajas" type="number" min="1" value="1">
+          </div>
+        </div>
+
+        <div class="quote-checks">
+          <label class="check-item">
+            <input id="cot-carga" type="checkbox" checked>
+            <span>Quiero apoyo con carga inicial de inventario</span>
+          </label>
+          <label class="check-item">
+            <input id="cot-demo" type="checkbox" checked>
+            <span>Solicitar demostración presencial</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="cot-dudas">Dudas o comentarios</label>
+          <textarea id="cot-dudas" rows="3" placeholder="Cuéntanos cuántos productos manejas, si ya tienes lector o qué necesitas resolver..."></textarea>
+        </div>
+
+        <div class="quote-actions">
+          <button type="submit" class="btn btn-whatsapp">
+            <i class="fa-brands fa-whatsapp"></i> Enviar cotización por WhatsApp
+          </button>
+          <span id="cot-feedback" class="quote-feedback" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Tu Marca POS</strong> — Soluciones de Punto de Venta para comercios locales</p>
+      <p class="footer-small">Contacto: tu-correo@ejemplo.com</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/521XXXXXXXXXX?text=Hola,%20quisiera%20informaci%C3%B3n%20sobre%20los%20sistemas%20de%20punto%20de%20venta" class="float-wa" target="_blank" title="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

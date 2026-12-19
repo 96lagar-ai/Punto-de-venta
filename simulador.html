@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador POS | Tu Marca POS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Navegación -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-barcode"></i> <span>Tu Marca POS</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="#cobro">Cobro y ticket</a>
+        <a href="#proveedor">Proveedor</a>
+        <a href="#inventario">Inventario</a>
+        <a href="#estadisticas">Estadísticas</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Encabezado del simulador -->
+  <header class="sim-header">
+    <div class="container sim-header-content">
+      <div>
+        <h1>Simulador interactivo de punto de venta</h1>
+        <p>Recorre el día a día de un mostrador: cobra rápido, surte mercancía, vigila existencias y decide qué pedir. Cada recarga reinicia todo en 10 unidades para nuevas pruebas.</p>
+      </div>
+      <button type="button" class="btn btn-outline" onclick="reiniciarSimulador()">
+        <i class="fa-solid fa-rotate-left"></i> Reiniciar demo
+      </button>
+    </div>
+  </header>
+
+  <main class="section bg-light">
+    <div class="container sim-stack">
+
+      <!-- Cobro y ticket -->
+      <section id="cobro" class="sim-panel">
+        <div class="panel-head">
+          <h2><i class="fa-solid fa-cash-register"></i> Cobro y ticket</h2>
+          <span id="sim-status" class="sim-status" aria-live="polite">Listo para escanear</span>
+        </div>
+        <p class="panel-desc">
+          <strong>¿En qué ayuda al negocio?</strong> Acelera la fila escaneando códigos, evita sumas equivocadas a mano y entrega un ticket claro al cliente. Al cobrar, el sistema descuenta automáticamente lo vendido para que la caja y el almacén coincidan.
+        </p>
+
+        <div class="pos-demo sim-pos-grid">
+          <div class="pos-products">
+            <h3><i class="fa-solid fa-barcode"></i> Simular escaneo</h3>
+            <div class="product-buttons">
+              <button type="button" class="prod-btn" onclick="agregarProducto('7501055300075')">
+                <div>
+                  <strong>Coca-Cola 600ml</strong>
+                  <small class="prod-meta">7501055300075</small>
+                </div>
+                <span>$18.00</span>
+              </button>
+              <button type="button" class="prod-btn" onclick="agregarProducto('7501011115644')">
+                <div>
+                  <strong>Sabritas Original</strong>
+                  <small class="prod-meta">7501011115644</small>
+                </div>
+                <span>$20.00</span>
+              </button>
+              <button type="button" class="prod-btn" onclick="agregarProducto('7501055305414')">
+                <div>
+                  <strong>Agua Natural 1L</strong>
+                  <small class="prod-meta">7501055305414</small>
+                </div>
+                <span>$14.00</span>
+              </button>
+              <button type="button" class="prod-btn" onclick="agregarProducto('7501000111206')">
+                <div>
+                  <strong>Pan Blanco Grande</strong>
+                  <small class="prod-meta">7501000111206</small>
+                </div>
+                <span>$48.00</span>
+              </button>
+            </div>
+
+            <div class="pos-actions">
+              <button type="button" class="btn btn-whatsapp" onclick="cobrarVenta()">
+                <i class="fa-solid fa-receipt"></i> Cobrar venta
+              </button>
+              <button type="button" class="btn-clear" onclick="limpiarTicket()">
+                <i class="fa-solid fa-trash"></i> Limpiar ticket
+              </button>
+            </div>
+          </div>
+
+          <div class="pos-ticket">
+            <div class="ticket-paper">
+              <div class="ticket-header">
+                <h4>*** TU NEGOCIO ***</h4>
+                <p>Ticket de Venta Demo</p>
+                <hr>
+              </div>
+              <div id="ticket-items" class="ticket-items">
+                <p class="empty-msg">Escanea un producto para empezar...</p>
+              </div>
+              <hr>
+              <div class="ticket-total">
+                <span>TOTAL:</span>
+                <span id="ticket-total-val">$0.00</span>
+              </div>
+              <p class="ticket-footer">¡Gracias por su compra!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ingreso de productos por proveedor -->
+      <section id="proveedor" class="sim-panel">
+        <div class="panel-head">
+          <h2><i class="fa-solid fa-truck-ramp-box"></i> Ingreso por proveedor</h2>
+          <span class="panel-hint">Suma mercancía directa al stock actual</span>
+        </div>
+        <p class="panel-desc">
+          <strong>¿En qué ayuda al negocio?</strong> Registra cada visita de reparto en segundos para saber qué proveedor surtió y cuánto entró, facilitando revisar facturas y detectar faltantes antes de firmar.
+        </p>
+
+        <form id="form-proveedor" class="provider-form" onsubmit="manejarIngresoProveedor(event)">
+          <div class="field">
+            <label for="select-producto">Producto / Proveedor</label>
+            <select id="select-producto" required></select>
+          </div>
+          <div class="field">
+            <label for="input-cantidad">Cantidad a ingresar</label>
+            <input id="input-cantidad" type="number" min="1" step="1" value="6" required>
+          </div>
+          <div class="field field-action">
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-plus"></i> Ingresar mercancía
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Inventario y Estadísticas -->
+      <div class="sim-tables-grid">
+        <section id="inventario" class="sim-panel">
+          <div class="panel-head">
+            <h2><i class="fa-solid fa-boxes-stacked"></i> Inventario actual</h2>
+            <span class="panel-hint">Base inicial: 10 pzas</span>
+          </div>
+          <p class="panel-desc">
+            <strong>¿En qué ayuda al negocio?</strong> Da visibilidad real de lo que hay en anaquel o bodega para evitar ventas perdidas por desabasto y reducir mermas o robos hormiga.
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Proveedor</th>
+                  <th class="num">Stock</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-inventario"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="estadisticas" class="sim-panel">
+          <div class="panel-head">
+            <h2><i class="fa-solid fa-chart-column"></i> Más vendido y reposición</h2>
+            <span class="panel-hint">Ordenado por ventas</span>
+          </div>
+          <p class="panel-desc">
+            <strong>¿En qué ayuda al negocio?</strong> Muestra qué artículos rotan más rápido para priorizar tu presupuesto en el próximo pedido y marcar cuándo conviene pedir reposición (stock menor o igual a 3 piezas).
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th class="num">Vendidos</th>
+                  <th>Pedido</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-estadisticas"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Tu Marca POS</strong> — Simulador de demostración en memoria</p>
+      <p class="footer-small"><a href="index.html" class="footer-link">Volver a la página principal</a></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+
